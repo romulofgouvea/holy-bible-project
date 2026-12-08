@@ -4,7 +4,6 @@ import { useBible } from "../../hooks/useBible";
 import { useDrawings } from "../../hooks/useDrawings";
 import { useNotes } from "../../hooks/useNotes";
 import { useBibleModals } from "../../hooks/useBibleModals";
-import { useResponsive } from "../../hooks/useResponsive";
 import { selectionHaptic } from "../../utils/haptics";
 import { BibleBookModal } from "./BibleBookModal";
 import { BibleNumberModal } from "./BibleNumberModal";
@@ -28,7 +27,6 @@ export function GlobalBibleModals() {
   const {
     version: globalVersion,
     setVersion: setGlobalVersion,
-    book: globalBookId,
     setBook: setGlobalBook,
     chapter: globalChapter,
     setChapter: setGlobalChapter,
@@ -38,8 +36,6 @@ export function GlobalBibleModals() {
     currentBook: globalBook,
     highlights,
   } = useBible();
-
-  const { ms } = useResponsive();
   const { drawings } = useDrawings();
   const { notes } = useNotes();
 

@@ -24,8 +24,6 @@ export type BibleTopBarProps = {
 
 export const BibleTopBar = React.memo((props: BibleTopBarProps) => {
   const {
-    onPrevChapter,
-    onNextChapter,
     onOpenMenu,
     onOpenSettings,
     onOpenSearch,

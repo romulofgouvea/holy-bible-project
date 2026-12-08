@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useMemo } from "react";
-import { Animated, StyleSheet, TouchableOpacity, View } from "react-native";
+import React, { useState, useEffect, useMemo } from "react";
+import { Animated, StyleSheet, TouchableOpacity } from "react-native";
 import { useTheme } from "../hooks/useTheme";
 import { useResponsive } from "../hooks/useResponsive";
 import { impactLight } from "../utils/haptics";
@@ -23,12 +23,12 @@ export function BibleSwitch({ value, onValueChange, label }: BibleSwitchProps) {
           position: "absolute",
         },
       }),
-    [ms, colors, DESIGN],
+    [],
   );
 
-  const translateX = useRef(
-    new Animated.Value(value ? ms(DESIGN.fontSize.xxl) : ms(2)),
-  ).current;
+  const translateX = useState(
+    () => new Animated.Value(value ? ms(DESIGN.fontSize.xxl) : ms(2)),
+  )[0];
 
   useEffect(() => {
     Animated.spring(translateX, {

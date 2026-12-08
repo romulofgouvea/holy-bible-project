@@ -1,5 +1,5 @@
 import { Feather } from "@expo/vector-icons";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Animated,
   Modal,
@@ -8,7 +8,6 @@ import {
   TouchableWithoutFeedback,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useResponsive } from "../../hooks/useResponsive";
 import { useTheme } from "../../hooks/useTheme";
 import { BibleIcon } from "../BibleIcon";
@@ -32,7 +31,6 @@ type Props = {
 export function BibleActionsSheet({ visible, onClose, items, title }: Props) {
   const { colors } = useTheme();
   const { ms, DESIGN } = useResponsive();
-  const insets = useSafeAreaInsets();
 
   const styles = useMemo(
     () =>
@@ -74,11 +72,11 @@ export function BibleActionsSheet({ visible, onClose, items, title }: Props) {
           fontWeight: "700",
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const [isModalVisible, setIsModalVisible] = useState(visible);
-  const anim = useRef(new Animated.Value(0)).current;
+  const anim = useState(() => new Animated.Value(0))[0];
 
   useEffect(() => {
     if (visible) {

@@ -68,7 +68,7 @@ export function BibleIcon({
   testID,
   accessibilityLabel,
 }: BibleIconProps) {
-  const { ms, DESIGN } = useResponsive();
+  const { ms } = useResponsive();
   const { colors } = useTheme();
   const styles = useMemo(
     () =>
@@ -78,7 +78,7 @@ export function BibleIcon({
           justifyContent: "center",
         },
       }),
-    [ms, colors, DESIGN],
+    [],
   );
 
   const Container = onPress ? BibleTooltipButton : View;

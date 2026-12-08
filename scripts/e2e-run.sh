@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # E2E visual/semântico do app (Expo Go via adb). Uso: bash scripts/e2e-run.sh [secao...]
 # Seções: bible appearance picker search studies notes plan config draw collections stats
+# Dados esperados no app: um comentário em Gênesis 1:3, um estudo "Dd" e o plano "Cronológica".
 # Requer: adb com um aparelho conectado, Metro rodando e o app aberto no Expo Go.
 # Dica: ligue "Não perturbe" antes, para banners de outros apps não entrarem nas capturas.
 
@@ -124,6 +125,8 @@ section_appearance() {
   adb shell input swipe 540 1500 540 500 300
   wait_a_bit 1
   check "secao exibicao" "Modo sem distração"
+  adb shell input swipe 540 1500 540 500 300
+  wait_a_bit 1
   check "restaurar tudo" "Restaurar tudo"
   check "secao desenhos (antes rabiscos)" "Desenhos"
   check_absent "nome antigo rabiscos" "Rabiscos"
@@ -180,7 +183,9 @@ section_notes() {
   tap_text "Desenhos" 0 1.5
   shot notes-drawings
   tap_text "Comentários" 0 1
-  adb shell input swipe 538 880 538 880 900
+  local card
+  card=$(ui | python scripts/e2e-ui.py find "Gênesis 1:3" 0)
+  adb shell input swipe $card $card 900
   wait_a_bit 1
   check "selecao multipla" "selecionada"
   check "acao adicionar ao estudo" "Adicionar ao estudo"
@@ -244,7 +249,7 @@ section_draw() {
   tap_xy 540 1300
   wait_a_bit 1.5
   shot draw-actions
-  tap_xy 629 1980
+  tap_text "Desenhar" 0 2
   wait_a_bit 2
   shot draw-toolbar
   check "botao concluir" "Concluir"

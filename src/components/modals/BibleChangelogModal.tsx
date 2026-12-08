@@ -85,7 +85,7 @@ export function BibleChangelogModal({
           lineHeight: ms(DESIGN.fontSize.xl),
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   if (!visible) return null;

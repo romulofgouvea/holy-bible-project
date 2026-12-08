@@ -1,6 +1,12 @@
 import { VERSE_HIGHLIGHTS } from "@/constants/colors";
 import { FlashList } from "@shopify/flash-list";
-import React, { useEffect, useImperativeHandle, useMemo, useRef } from "react";
+import React, {
+  useState,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+} from "react";
 import { Animated, StyleSheet, TouchableOpacity, View } from "react-native";
 import { ALIASES } from "../data/bible-version";
 import { useDrawings } from "../hooks/useDrawings";
@@ -259,7 +265,7 @@ const VerseRow = React.memo(
   }: any) => {
     const { lineSpacing } = useReaderSettings();
     const textGap = shouldShowVerseNumbers ? "  " : "";
-    const blinkAnim = useRef(new Animated.Value(0)).current;
+    const blinkAnim = useState(() => new Animated.Value(0))[0];
 
     useEffect(() => {
       if (isBlinking) {
@@ -604,7 +610,7 @@ export const BibleVerseReader = React.memo((props: VerseReaderProps) => {
           opacity: 0.75,
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const getHighlightColorValue = (colorId: string) => {

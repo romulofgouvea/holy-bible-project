@@ -8,7 +8,6 @@ import {
   StyleSheet,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useResponsive } from "../../hooks/useResponsive";
 import { useTheme } from "../../hooks/useTheme";
 import { BibleDivider } from "../BibleDivider";
@@ -51,11 +50,9 @@ export function BiblePageModal({
           shadowRadius: ms(DESIGN.borderRadius.md),
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
-
-  const insets = useSafeAreaInsets();
-  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const fadeAnim = useState(() => new Animated.Value(0))[0];
   const [rendered, setRendered] = useState(visible);
 
   useEffect(() => {

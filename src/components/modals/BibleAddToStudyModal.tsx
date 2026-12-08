@@ -124,7 +124,7 @@ export function BibleAddToStudyModal({
           paddingBottom: ms(DESIGN.spacing.sm),
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const [isCreating, setIsCreating] = useState(false);

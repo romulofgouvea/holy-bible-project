@@ -1,5 +1,5 @@
 import { Feather } from "@expo/vector-icons";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Animated,
   Modal,
@@ -82,13 +82,13 @@ export function BibleActionsDrawer({
           flex: 1,
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const [isModalVisible, setIsModalVisible] = useState(visible);
 
-  const translateX = useRef(new Animated.Value(drawerWidth)).current;
-  const backdropOpacity = useRef(new Animated.Value(0)).current;
+  const translateX = useState(() => new Animated.Value(drawerWidth))[0];
+  const backdropOpacity = useState(() => new Animated.Value(0))[0];
 
   useEffect(() => {
     if (visible) {

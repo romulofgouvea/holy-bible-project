@@ -42,7 +42,7 @@ export function BiblePageEmpty({
           lineHeight: ms(DESIGN.fontSize.lg * 1.3),
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   return (

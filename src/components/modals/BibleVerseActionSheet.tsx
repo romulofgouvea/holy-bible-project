@@ -101,7 +101,7 @@ export function BibleVerseActionSheet(props: VerseActionSheetProps) {
   );
 
   const hiddenY = ms(DESIGN.layout.settingsIconOffset * 3);
-  const translateY = React.useRef(new Animated.Value(hiddenY)).current;
+  const translateY = React.useState(() => new Animated.Value(hiddenY))[0];
   const [studyModalVisible, setStudyModalVisible] = React.useState(false);
   const [noteModalVisible, setNoteModalVisible] = React.useState(false);
   const [collectionModalVisible, setCollectionModalVisible] =

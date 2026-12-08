@@ -19,7 +19,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAudioSettings } from "../../hooks/useAudioSettings";
 import { useResponsive } from "../../hooks/useResponsive";
 import { useTheme } from "../../hooks/useTheme";
@@ -60,13 +59,6 @@ function verseAtTime(
 const SPEED_OPTIONS = [1, 1.25, 1.5, 1.75, 2] as const;
 type SpeedOption = (typeof SPEED_OPTIONS)[number];
 
-function formatTime(seconds: number): string {
-  if (!isFinite(seconds) || seconds < 0) return "0:00";
-  const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60);
-  return `${m}:${s.toString().padStart(2, "0")}`;
-}
-
 export const BibleAudioModal = forwardRef<
   BibleAudioModalHandle,
   BibleAudioModalProps
@@ -100,11 +92,9 @@ export const BibleAudioModal = forwardRef<
   visibleRef.current = visible;
   const isPlayingRef = useRef(isPlaying);
   isPlayingRef.current = isPlaying;
-
-  const insets = useSafeAreaInsets();
   const hiddenY = ms(DESIGN.layout.settingsIconOffset * 3);
-  const translateY = useRef(new Animated.Value(hiddenY)).current;
-  const progressAnim = useRef(new Animated.Value(0)).current;
+  const translateY = useState(() => new Animated.Value(hiddenY))[0];
+  const progressAnim = useState(() => new Animated.Value(0))[0];
 
   useEffect(() => {
     Animated.spring(translateY, {
@@ -218,6 +208,8 @@ export const BibleAudioModal = forwardRef<
     setIsLoading(true);
     setIsProgressReset(true);
     progressAnim.setValue(0);
+    const requestedKey = chapterKeyRef.current;
+    const isStale = () => chapterKeyRef.current !== requestedKey;
     try {
       let localUri = await AudioService.findLocalAudioUri(
         version,
@@ -234,6 +226,8 @@ export const BibleAudioModal = forwardRef<
         );
       }
 
+      if (isStale()) return;
+
       if (!localUri) {
         props.onShowToast?.("Áudio não disponível nessa voz ainda.", "info");
         return;
@@ -241,7 +235,7 @@ export const BibleAudioModal = forwardRef<
 
       AudioService.getVerseTimings(version, abbrev, chapter, voice).then(
         (manifest) => {
-          if (manifest) setVerseTimings(manifest);
+          if (manifest && !isStale()) setVerseTimings(manifest);
         },
       );
       setAudioUrls([localUri]);

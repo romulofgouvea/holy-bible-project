@@ -63,9 +63,9 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, Props>(
     },
     ref,
   ) => {
-    const webViewRef = useRef<WebView>(null);
+    const webViewRef = useRef<WebView<object>>(null);
     const webIframeRef = useRef<any>(null);
-    const { colors: themeColors, colorTheme, isDarkMode, colors } = useTheme();
+    const { colors: themeColors, colorTheme, colors } = useTheme();
     const { ms, DESIGN } = useResponsive();
     const {
       readerColors,
@@ -106,7 +106,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, Props>(
             justifyContent: "center",
           },
         }),
-      [ms, colors, DESIGN],
+      [ms, DESIGN],
     );
 
     const editorColors = useMemo(() => {
@@ -220,7 +220,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, Props>(
         } else if (type === "formatState") {
           setFormatState(data);
         }
-      } catch (e) {}
+      } catch {}
     };
 
     useEffect(() => {
@@ -865,15 +865,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, Props>(
     </body>
     </html>
   `,
-      [
-        initialHtml,
-        editorColors,
-        readerColors,
-        readerFontFamily,
-        ms,
-        DESIGN,
-        readonly,
-      ],
+      [initialHtml, editorColors, readerColors, ms, DESIGN, readonly],
     );
 
     return (
@@ -1435,7 +1427,7 @@ export const RichTextEditor = React.forwardRef<RichTextEditorRef, Props>(
             sandbox="allow-scripts"
           />
         ) : (
-          <WebView
+          <WebView<object>
             ref={webViewRef}
             source={{ html: editorHtml, baseUrl: "file:///" }}
             originWhitelist={["*"]}

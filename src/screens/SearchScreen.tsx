@@ -447,7 +447,7 @@ export default function SearchScreen() {
           fontSize: ms(DESIGN.fontSize.sm),
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const { fontSizeMultiplier } = useReaderSettings();
@@ -481,7 +481,7 @@ export default function SearchScreen() {
   const [isDonateVisible, setIsDonateVisible] = useState(false);
 
   const searchTimeout = useRef<any>(null);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   const saveSearchState = async (updates: Partial<SearchFilter>) => {
     try {
@@ -494,7 +494,7 @@ export default function SearchScreen() {
         STORAGE_KEYS.CURRENT_SEARCH,
         JSON.stringify(next),
       );
-    } catch (e) {}
+    } catch {}
   };
 
   useEffect(() => {
@@ -600,7 +600,7 @@ export default function SearchScreen() {
         }
 
         if (savedHistory) setHistory(JSON.parse(savedHistory));
-      } catch (e) {}
+      } catch {}
       setIsLoaded(true);
     })();
   }, []); // Only on mount
@@ -654,7 +654,7 @@ export default function SearchScreen() {
     setHistory([]);
     try {
       await AsyncStorage.removeItem(STORAGE_KEYS.SEARCH_HISTORY);
-    } catch (e) {}
+    } catch {}
   };
 
   const scope = useMemo(() => {
@@ -780,12 +780,6 @@ export default function SearchScreen() {
     setResults([]);
     inputRef.current?.focus();
     router.setParams({ query: "" });
-  };
-
-  const handleResetFilters = () => {
-    setSearchBook(null);
-    setSearchChapter(null);
-    setSearchTestament(null);
   };
 
   const reference = useMemo(

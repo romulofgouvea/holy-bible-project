@@ -627,7 +627,7 @@ export default function ReadingPlanScreen() {
         onPress: () => setIsDeleteMode(true),
       },
     ],
-    [colors.error],
+    [],
   );
 
   const detailActionsItems = useMemo(() => {

@@ -88,7 +88,7 @@ export function BibleHistoryModal({
           textTransform: "uppercase",
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   return (
@@ -191,7 +191,7 @@ export function BibleHistoryModal({
                             },
                           ]}
                         >
-                          {new Date(item.timestamp).toLocaleDateString()}
+                          {new Date(item.timestamp).toLocaleDateString("pt-BR")}
                         </BibleText>
                       </View>
                       <View

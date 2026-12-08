@@ -92,7 +92,7 @@ export function DonateModal({ visible, onClose }: Props) {
           marginTop: ms(DESIGN.spacing.sm),
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const [copied, setCopied] = useState(false);

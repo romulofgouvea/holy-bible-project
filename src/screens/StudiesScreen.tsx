@@ -14,7 +14,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BibleDrawerMenu } from "../components/BibleDrawerMenu";
 import { BibleHeader } from "../components/BibleHeader";
 import { BiblePageEmpty } from "../components/BiblePageEmpty";
@@ -131,7 +130,7 @@ export default function EstudosScreen() {
           paddingBottom: ms(DESIGN.spacing.sm),
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const [isModalVisible, setIsModalVisible] = useState(false);
@@ -154,16 +153,9 @@ export default function EstudosScreen() {
   const [selectionPurpose, setSelectionPurpose] = useState<
     "delete" | "share" | null
   >(null);
-  const insets = useSafeAreaInsets();
 
-  const {
-    deleteMultiple,
-    studies,
-    createStudy,
-    deleteStudy,
-    importBulk,
-    isLoaded,
-  } = useStudies();
+  const { deleteMultiple, studies, createStudy, deleteStudy, isLoaded } =
+    useStudies();
   const currentStudies = studies;
 
   if (!isLoaded) {
@@ -213,7 +205,7 @@ export default function EstudosScreen() {
       }
       setSelectedIds(new Set());
       setSelectionPurpose(null);
-    } catch (e) {}
+    } catch {}
   };
 
   const exportPDFs = async (ids: Set<string>) => {

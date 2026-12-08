@@ -48,7 +48,7 @@ export function BibleListCard({
           fontWeight: "800",
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   return (

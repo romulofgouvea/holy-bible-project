@@ -1,6 +1,12 @@
 import { VERSE_HIGHLIGHTS } from "@/constants/colors";
 import { FlashList } from "@shopify/flash-list";
-import React, { useEffect, useImperativeHandle, useMemo, useRef } from "react";
+import React, {
+  useState,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+} from "react";
 import { Animated, StyleSheet, TouchableOpacity, View } from "react-native";
 import { ALIASES } from "../data/bible-version";
 import { useReaderSettings } from "../hooks/useReaderSettings";
@@ -283,7 +289,7 @@ const ComparisonRow = React.memo((props: ComparisonRowProps) => {
     onVersePress,
   } = props;
 
-  const blinkAnim = useRef(new Animated.Value(0)).current;
+  const blinkAnim = useState(() => new Animated.Value(0))[0];
 
   useEffect(() => {
     if (isBlinking) {
@@ -417,10 +423,16 @@ export const BibleComparisonReader = React.memo(
             flex: 1,
             position: "relative",
           },
+          versionBadgeRow: {
+            flexDirection: "row",
+            paddingVertical: ms(DESIGN.spacing.sm),
+          },
+          versionBadgeCol: {
+            flex: 1,
+            alignItems: "flex-start",
+            paddingHorizontal: ms(DESIGN.spacing.sm),
+          },
           versionBadge: {
-            position: "absolute",
-            top: ms(DESIGN.spacing.sm),
-            zIndex: 10,
             borderWidth: 1,
             borderColor: colors.border,
             borderRadius: ms(DESIGN.borderRadius.md),
@@ -439,13 +451,6 @@ export const BibleComparisonReader = React.memo(
             shadowRadius: ms(DESIGN.spacing.xs),
             elevation: 3,
           },
-          leftVersionBadge: {
-            left: ms(DESIGN.spacing.sm),
-          },
-          rightVersionBadge: {
-            left: "50%",
-            marginLeft: ms(DESIGN.spacing.sm),
-          },
           versionBadgeText: {
             fontSize: ms(DESIGN.fontSize.lg),
             fontWeight: "800",
@@ -455,7 +460,6 @@ export const BibleComparisonReader = React.memo(
             flexDirection: "row",
             alignItems: "center",
             paddingVertical: ms(DESIGN.spacing.xl),
-            paddingTop: ms(DESIGN.spacing.huge),
             marginBottom: ms(DESIGN.spacing.sm),
           },
           comparisonHeaderCol: {
@@ -477,7 +481,7 @@ export const BibleComparisonReader = React.memo(
           },
           comparisonCol: {
             flex: 1,
-            paddingHorizontal: ms(DESIGN.spacing.sm),
+            paddingHorizontal: ms(DESIGN.spacing.lg + DESIGN.spacing.tiny),
             paddingVertical: ms(DESIGN.spacing.xs),
           },
           comparisonDivider: {
@@ -528,7 +532,7 @@ export const BibleComparisonReader = React.memo(
             opacity: 0.75,
           },
         }),
-      [ms, colors, readerColors, DESIGN],
+      [ms, colors, DESIGN],
     );
 
     const getHighlightColorValue = (colorId?: string) => {
@@ -639,25 +643,34 @@ export const BibleComparisonReader = React.memo(
         style={[styles.container, { backgroundColor: readerColors.background }]}
         testID="bible-comparison-reader"
       >
-        <TouchableOpacity
-          style={[styles.versionBadge, styles.leftVersionBadge]}
-          onPress={onPrimaryVersionPress}
-          activeOpacity={0.8}
-        >
-          <BibleText style={[styles.versionBadgeText, { color: primaryColor }]}>
-            {primaryVersion.toUpperCase()}
-          </BibleText>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[styles.versionBadge, styles.rightVersionBadge]}
-          onPress={onSecondVersionPress}
-          activeOpacity={0.8}
-        >
-          <BibleText style={[styles.versionBadgeText, { color: primaryColor }]}>
-            {secondVersion.toUpperCase()}
-          </BibleText>
-        </TouchableOpacity>
+        <View style={styles.versionBadgeRow}>
+          <View style={styles.versionBadgeCol}>
+            <TouchableOpacity
+              style={styles.versionBadge}
+              onPress={onPrimaryVersionPress}
+              activeOpacity={0.8}
+            >
+              <BibleText
+                style={[styles.versionBadgeText, { color: primaryColor }]}
+              >
+                {primaryVersion.toUpperCase()}
+              </BibleText>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.versionBadgeCol}>
+            <TouchableOpacity
+              style={styles.versionBadge}
+              onPress={onSecondVersionPress}
+              activeOpacity={0.8}
+            >
+              <BibleText
+                style={[styles.versionBadgeText, { color: primaryColor }]}
+              >
+                {secondVersion.toUpperCase()}
+              </BibleText>
+            </TouchableOpacity>
+          </View>
+        </View>
 
         <FlashList
           ref={flashListRef}

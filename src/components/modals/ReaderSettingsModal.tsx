@@ -133,7 +133,7 @@ export function ReaderSettingsModal({
       }
       try {
         setReaderBrightness(await Brightness.getBrightnessAsync());
-      } catch (e) {
+      } catch {
         setReaderBrightness(DEFAULT_BRIGHTNESS);
       }
     },

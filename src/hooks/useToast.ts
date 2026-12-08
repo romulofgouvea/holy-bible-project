@@ -21,7 +21,7 @@ export function useToast() {
     type: "success",
     visible: false,
   });
-  const opacity = useRef(new Animated.Value(0)).current;
+  const opacity = useState(() => new Animated.Value(0))[0];
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const show = useCallback(

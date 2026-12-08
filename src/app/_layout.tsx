@@ -1,10 +1,4 @@
-import {
-  Stack,
-  useGlobalSearchParams,
-  usePathname,
-  useRootNavigationState,
-  useRouter,
-} from "expo-router";
+import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { LogBox, Platform, View } from "react-native";
@@ -28,10 +22,6 @@ LogBox.ignoreLogs([
 ]);
 
 function useRoutePersistence() {
-  const pathname = usePathname();
-  const params = useGlobalSearchParams();
-  const navigationState = useRootNavigationState();
-  const router = useRouter();
   const [isRestored, setIsRestored] = useState(false);
 
   useEffect(() => {

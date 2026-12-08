@@ -42,7 +42,7 @@ export function BibleToast({ toast, opacity }: BibleToastProps) {
           fontWeight: "400",
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   if (!toast.visible) return null;

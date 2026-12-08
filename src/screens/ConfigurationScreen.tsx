@@ -168,7 +168,7 @@ export default function ConfigurationScreen() {
           paddingVertical: ms(DESIGN.spacing.xs),
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const { setReaderTheme, isFocusMode, setIsFocusMode } = useReaderSettings();
@@ -221,7 +221,7 @@ export default function ConfigurationScreen() {
     try {
       await clearHistory();
       setIsClearCacheConfirmVisible(false);
-    } catch (e) {
+    } catch {
       setAlertInfo({
         title: "Erro",
         message: "Não foi possível limpar o histórico.",
@@ -241,7 +241,7 @@ export default function ConfigurationScreen() {
         message:
           "Todos os dados do aplicativo foram removidos. O app foi restaurado ao estado inicial.",
       });
-    } catch (e) {
+    } catch {
       setAlertInfo({
         title: "Erro",
         message: "Não foi possível limpar os dados do aplicativo.",
@@ -287,7 +287,7 @@ export default function ConfigurationScreen() {
 
           try {
             await writeAutoBackupFile();
-          } catch (e) {}
+          } catch {}
           setAlertInfo({
             title: "Sucesso",
             message: "Backup automático configurado para a pasta escolhida!",
@@ -296,7 +296,7 @@ export default function ConfigurationScreen() {
           setIsAutoBackupEnabled(false);
           await AsyncStorage.setItem(STORAGE_KEYS.AUTO_BACKUP, "false");
         }
-      } catch (e) {
+      } catch {
         setIsAutoBackupEnabled(false);
         await AsyncStorage.setItem(STORAGE_KEYS.AUTO_BACKUP, "false");
         setAlertInfo({
@@ -311,7 +311,7 @@ export default function ConfigurationScreen() {
       if (Platform.OS !== "web") {
         try {
           await writeAutoBackupFile();
-        } catch (e) {}
+        } catch {}
       }
     }
   };
@@ -359,7 +359,7 @@ export default function ConfigurationScreen() {
           message: "Backup completo do aplicativo exportado com sucesso!",
         });
       }
-    } catch (err) {
+    } catch {
       setAlertInfo({
         title: "Erro",
         message: "Não foi possível criar o arquivo de backup.",
@@ -416,7 +416,7 @@ export default function ConfigurationScreen() {
         title: "Restauração Concluída",
         message: `Backup completo restaurado com sucesso.\n\n${restoredKeys} chave(s) do aplicativo.\n${studyCount} estudo(s) no arquivo.`,
       });
-    } catch (err) {
+    } catch {
       setAlertInfo({
         title: "Erro",
         message: "Não foi possível tratar o arquivo de restauração.",
@@ -797,7 +797,7 @@ export default function ConfigurationScreen() {
         >
           <SettingsItem
             label="Limpar Histórico"
-            description="Remove todo o historico de pesquisa de versiculos"
+            description="Remove todo o histórico de leitura"
             icon="clock"
             isDanger
             onPress={() => setIsClearCacheConfirmVisible(true)}

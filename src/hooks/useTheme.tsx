@@ -53,12 +53,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         AsyncStorage.getItem(STORAGE_KEYS.APP_COLOR_THEME),
         AsyncStorage.getItem(STORAGE_KEYS.HAPTICS_ENABLED),
       ]);
-      if (savedDark !== null) setIsDarkMode(savedDark === "true");
-      if (savedHaptics !== null) setHapticsEnabled(savedHaptics === "true");
-      if (savedTheme && Object.keys(COLOR_THEMES).includes(savedTheme)) {
-        setColorThemeState(savedTheme as ColorThemeKey);
-      }
-    } catch (e) {}
+      setIsDarkMode(savedDark === "true");
+      setHapticsEnabled(savedHaptics === "true");
+      setColorThemeState(
+        savedTheme && Object.keys(COLOR_THEMES).includes(savedTheme)
+          ? (savedTheme as ColorThemeKey)
+          : "teal",
+      );
+    } catch {}
   }, []);
 
   useEffect(() => {
@@ -79,7 +81,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setHapticsEnabled(nextVal);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.HAPTICS_ENABLED, String(nextVal));
-    } catch (e) {}
+    } catch {}
   };
 
   const toggleDarkMode = async (value?: boolean) => {
@@ -87,14 +89,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setIsDarkMode(nextVal);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.DARK_MODE, String(nextVal));
-    } catch (e) {}
+    } catch {}
   };
 
   const setColorTheme = async (key: ColorThemeKey) => {
     setColorThemeState(key);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.APP_COLOR_THEME, key);
-    } catch (e) {}
+    } catch {}
   };
 
   const activePalette = COLOR_THEMES[colorTheme] || COLOR_THEMES.teal;

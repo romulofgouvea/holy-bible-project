@@ -51,7 +51,7 @@ export function SettingsItem({
           marginLeft: "auto",
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const dangerColor = (colors as any).error || "#EF4444";

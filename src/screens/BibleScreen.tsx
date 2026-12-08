@@ -198,10 +198,10 @@ export default function BibleScreen() {
   }, [secondCurrentBook, chapter, secondVersion]);
 
   const [isControlGroupExpanded, setIsControlGroupExpanded] = useState(false);
-  const controlGroupAnim = useRef(new Animated.Value(0)).current;
+  const controlGroupAnim = useState(() => new Animated.Value(0))[0];
 
   const lastScrollY = useRef(0);
-  const navVisibleAnim = useRef(new Animated.Value(1)).current;
+  const navVisibleAnim = useState(() => new Animated.Value(1))[0];
   const navVisibleRef = useRef(true);
   const [isNavInteractive, setIsNavInteractive] = useState(true);
   const [isReaderScrolledDown, setIsReaderScrolledDown] = useState(false);
@@ -375,10 +375,8 @@ export default function BibleScreen() {
           zIndex: 20,
         },
         versionBadge: {
-          position: "absolute",
-          top: ms(DESIGN.spacing.sm),
-          left: ms(DESIGN.spacing.sm),
-          zIndex: 10,
+          alignSelf: "flex-start",
+          margin: ms(DESIGN.spacing.sm),
           borderWidth: 1,
           borderColor: colors.border,
           borderRadius: ms(DESIGN.borderRadius.md),
@@ -483,7 +481,7 @@ export default function BibleScreen() {
 
   const sectionListRef = useRef<any>(null);
   const isAutoScrolling = useRef(false);
-  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const fadeAnim = useState(() => new Animated.Value(0))[0];
   const hasInitialScrolled = useRef(false);
   const topVisibleVerseRef = useRef(verse);
 

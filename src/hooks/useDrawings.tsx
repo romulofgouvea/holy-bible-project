@@ -150,6 +150,8 @@ export function DrawingProvider({ children }: { children: React.ReactNode }) {
             Math.max(MIN_STROKE_WIDTH, Math.round(parsedWidth)),
           ),
         );
+      } else {
+        setBaseWidthState(DEFAULT_STROKE_WIDTH);
       }
       setStoredColor(savedColor);
       const recent = savedRecent ? JSON.parse(savedRecent) : [];

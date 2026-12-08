@@ -25,13 +25,12 @@ export function BibleNoteModal({
   onShowToast,
 }: BibleNoteModalProps) {
   const handleDismiss = onDismiss ?? onClose;
-  const { notes, notesMap, saveNote } = useNotes();
+  const { notesMap, saveNote } = useNotes();
   const { colors } = useTheme();
   const { ms, DESIGN } = useResponsive();
   const [text, setText] = useState("");
 
   const verse = selectedVerses[0];
-  const count = selectedVerses.length;
 
   useEffect(() => {
     if (visible && verse) {

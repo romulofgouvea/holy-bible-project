@@ -3,12 +3,14 @@ import { useCallback, useEffect, useState } from "react";
 import { DeviceEventEmitter } from "react-native";
 import { STORAGE_KEYS } from "../constants/storage";
 import { Study } from "../models";
+import { createSerialQueue } from "../utils/serialQueue";
 import { sanitizeHtml } from "../utils/sanitize";
 import { BACKUP_RESTORED_EVENT, writeAutoBackupFile } from "../utils/backup";
 export type { Study };
 
 export const STUDIES_CHANGED_EVENT = "StudiesChanged";
 export const STUDIES_STORAGE_LIMIT = 1_500_000;
+const enqueueWrite = createSerialQueue();
 
 export async function canStoreStudyData(extraLength: number) {
   try {
@@ -112,7 +114,10 @@ export function useStudies() {
 
   const persist = useCallback((updated: Study[]) => {
     setStudies(updated);
-    AsyncStorage.setItem(STORAGE_KEYS.STUDIES, JSON.stringify(updated))
+    const saved = AsyncStorage.setItem(
+      STORAGE_KEYS.STUDIES,
+      JSON.stringify(updated),
+    )
       .then(() => DeviceEventEmitter.emit(STUDIES_CHANGED_EVENT))
       .catch(() => DeviceEventEmitter.emit(STUDIES_CHANGED_EVENT));
 
@@ -121,13 +126,15 @@ export function useStudies() {
         if (val === "true") writeAutoBackupFile().catch(() => {});
       })
       .catch(() => {});
+    return saved;
   }, []);
 
   const mutate = useCallback(
-    async (change: (current: Study[]) => Study[]) => {
-      const raw = await AsyncStorage.getItem(STORAGE_KEYS.STUDIES);
-      persist(change(parseStudiesFromRaw(raw)));
-    },
+    (change: (current: Study[]) => Study[]) =>
+      enqueueWrite(async () => {
+        const raw = await AsyncStorage.getItem(STORAGE_KEYS.STUDIES);
+        await persist(change(parseStudiesFromRaw(raw)));
+      }),
     [persist],
   );
 
@@ -221,18 +228,19 @@ export function useStudies() {
   );
 
   const appendToStudy = useCallback(
-    async (id: string, html: string) => {
-      const raw = await AsyncStorage.getItem(STORAGE_KEYS.STUDIES);
-      if ((raw?.length ?? 0) + html.length > STUDIES_STORAGE_LIMIT) {
-        return false;
-      }
-      persist(
-        parseStudiesFromRaw(raw).map((s) =>
-          s.id === id ? { ...s, content: s.content + html } : s,
-        ),
-      );
-      return true;
-    },
+    (id: string, html: string) =>
+      enqueueWrite(async () => {
+        const raw = await AsyncStorage.getItem(STORAGE_KEYS.STUDIES);
+        if ((raw?.length ?? 0) + html.length > STUDIES_STORAGE_LIMIT) {
+          return false;
+        }
+        await persist(
+          parseStudiesFromRaw(raw).map((s) =>
+            s.id === id ? { ...s, content: s.content + html } : s,
+          ),
+        );
+        return true;
+      }),
     [persist],
   );
 

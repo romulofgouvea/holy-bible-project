@@ -33,12 +33,6 @@ type BibleBookModalProps = {
 type BookEntry = { abbrev: string; name: string };
 type GroupEntry = { group: string; label: string; books: BookEntry[] };
 
-const ALL_OT_ABBREVS = new Set(
-  (bibleBooks.oldTestament as GroupEntry[]).flatMap((g) =>
-    g.books.map((b) => b.abbrev),
-  ),
-);
-
 const ABBREV_TO_NAME: Record<string, string> = {};
 [
   ...(bibleBooks.oldTestament as GroupEntry[]),
@@ -59,7 +53,7 @@ export function BibleBookModal({
   currentBookAbbrev,
   showVersionPill,
 }: BibleBookModalProps) {
-  const { ms, height, width, DESIGN } = useResponsive();
+  const { ms, width, DESIGN } = useResponsive();
   const { colors } = useTheme();
 
   const styles = useMemo(
@@ -168,14 +162,15 @@ export function BibleBookModal({
           height: 1,
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchVisible, setIsSearchVisible] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
 
-  const scrollViewRef = React.useRef<ScrollView>(null);
+  const scrollViewRef =
+    React.useRef<React.ComponentRef<typeof ScrollView>>(null);
   const hasScrolledRef = React.useRef(false);
 
   React.useEffect(() => {

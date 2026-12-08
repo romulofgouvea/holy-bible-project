@@ -69,7 +69,7 @@ export default function TrashScreen() {
         cardTitle: { fontWeight: "700" },
         cardDate: { marginTop: ms(DESIGN.spacing.tiny) },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const [isMultiDeleteVisible, setIsMultiDeleteVisible] = useState(false);

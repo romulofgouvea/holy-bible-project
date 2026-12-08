@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Animated, StyleSheet, View } from "react-native";
 import { useResponsive } from "../hooks/useResponsive";
 import { useTheme } from "../hooks/useTheme";
@@ -56,10 +56,10 @@ export function BibleSkeleton({ onlyContent = false }: BibleSkeletonProps) {
           borderRadius: ms(DESIGN.borderRadius.xs),
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
-  const pulseAnim = useRef(new Animated.Value(0.3)).current;
+  const pulseAnim = useState(() => new Animated.Value(0.3))[0];
 
   useEffect(() => {
     Animated.loop(

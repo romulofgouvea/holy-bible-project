@@ -12,8 +12,6 @@ import { ActiveBiblePlan } from "../models";
 import { BiblePlanMonth, BiblePlanTemplate } from "../models/BiblePlanModels";
 import { BACKUP_RESTORED_EVENT, writeAutoBackupFile } from "../utils/backup";
 
-const BIBLE_PLANS_KEY = STORAGE_KEYS.READING_PLAN + "_bible_plans";
-
 function makeId() {
   return Math.random().toString(36).slice(2) + Date.now().toString(36);
 }
@@ -106,7 +104,7 @@ function useBiblePlanState() {
 
   const reloadFromStorage = useCallback(async () => {
     try {
-      const raw = await AsyncStorage.getItem(BIBLE_PLANS_KEY);
+      const raw = await AsyncStorage.getItem(STORAGE_KEYS.BIBLE_PLANS);
       setActivePlans(parsePlans(raw));
     } catch {
       setActivePlans([]);
@@ -126,9 +124,10 @@ function useBiblePlanState() {
 
   const persist = useCallback((updated: ActiveBiblePlan[]) => {
     setActivePlans(updated);
-    AsyncStorage.setItem(BIBLE_PLANS_KEY, JSON.stringify(updated)).catch(
-      () => {},
-    );
+    AsyncStorage.setItem(
+      STORAGE_KEYS.BIBLE_PLANS,
+      JSON.stringify(updated),
+    ).catch(() => {});
     AsyncStorage.getItem(STORAGE_KEYS.AUTO_BACKUP)
       .then((val) => {
         if (val === "true") writeAutoBackupFile().catch(() => {});

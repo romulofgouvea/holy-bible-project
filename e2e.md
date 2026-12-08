@@ -6,6 +6,9 @@ A parte manual (fluxos longos com desenho) está descrita abaixo, com as coorden
 
 ## Como rodar
 
+O passo a passo por tela, com capturas, está em `docs/telas-e2e.md`. O script espera no app: um comentário em Gênesis 1:3, um estudo "Dd" e o plano "Cronológica".
+No emulador `pixel-37`: `adb shell wm size 1080x2340` e `adb reverse tcp:8081 tcp:8081`.
+
 ```bash
 adb devices                       # aparelho conectado (adb wifi ou USB)
 curl -s localhost:8081/status     # Metro rodando (packager-status:running)
@@ -99,7 +102,6 @@ Título "Configurações", "Lembrete de leitura", e na seção da Bíblia o item
 
 ## Problemas conhecidos do ambiente
 - `Haptic.selectionAsync is not available on android`: o Expo Go deste aparelho não tem háptico. As chamadas já engolem o erro; se aparecer o LogBox vermelho, toque em **Dismiss**.
-- Jest: `useDrawings.test.tsx` e `BibleText.test.tsx` não rodam (`react-native/react-private-interface` não resolve no preset). Não é erro do app.
 - O botão do aviso "Ir para o estudo" / "Desfazer" some em 4 s; em teste por adb, toque logo após a captura.
 
 ## Último resultado
@@ -140,3 +142,17 @@ Achado: no layout horizontal da comparação os chips NAA/ESV cobrem o início d
 Implementado sem rodar no aparelho: seções `collections` e `stats` e o atalho de referência em `search` foram adicionados ao `scripts/e2e-run.sh`, mas ainda não executados.
 Manual pendente: criar coleção pelo ícone de marcador na leitura e conferir no menu Coleções; abrir um versículo da coleção; conferir os números em Estatísticas após marcar um capítulo no plano.
 O widget só existe depois de `npx expo prebuild --platform android` e novo build nativo (não funciona no Expo Go): adicionar os três widgets (Continuar leitura, Plano de leitura, Estatísticas) na tela inicial, conferir que mostram texto e tocar em cada um para abrir o destino.
+
+### 2026-12-08: backup e "apagar tudo"
+Verificado só por `tsc` e `jest` (46 testes). Não executado no aparelho.
+Manual pendente: criar um plano de leitura, exportar o backup, usar "apagar tudo" (o plano, os destaques, o histórico e o tema devem voltar ao padrão sem reiniciar o app) e restaurar o backup (o plano deve voltar).
+Também pendente no aparelho: tocar áudio e trocar de capítulo enquanto carrega (não pode tocar o anterior); baixar um livro, fechar o app no meio e conferir que o capítulo incompleto é baixado de novo; abrir drawers, modais, switches e toasts (animações).
+
+### 2026-12-08: emulador pixel-37 (Expo Go, SDK 58)
+`bash scripts/e2e-run.sh`: 32 ok, 1 falha ("restaurar tudo", o script rolava pouco o modal). Rolagem corrigida; seção `appearance` reexecutada em seguida.
+Ajustes no roteiro: caneta pelo texto "Desenhar" (a coordenada antiga abria o comentário) e seleção de anotação pelo texto.
+Manual ok: Limpar Tudo zera tema, plano, estudos, anotações, destaques e histórico sem reiniciar; histórico registra a troca de capítulo; ARA baixa e toca o áudio; comparação de versões.
+Não verificado: trocar de capítulo durante o carregamento do áudio, download interrompido, exportar e restaurar backup, widgets.
+Corrigido: os rótulos de versão da comparação ficam numa faixa própria e não cobrem mais o texto (conferido no emulador, nos layouts vertical e horizontal).
+Corrigido: no layout horizontal as colunas têm espaçamento maior para o botão ⋮ do meio não cobrir o texto; conferido no emulador.
+Corrigido e conferido no emulador: data do Histórico em dd/mm/aaaa; texto de "Limpar Histórico"; "Limpar Tudo" durante um download cancela a fila (a contagem de capítulos fica parada depois). Os áudios já baixados continuam no aparelho.

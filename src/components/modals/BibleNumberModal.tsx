@@ -34,7 +34,7 @@ export function BibleNumberModal({
   markedItems,
   footerText,
 }: BibleNumberModalProps) {
-  const { ms, height, width, DESIGN } = useResponsive();
+  const { ms, width, DESIGN } = useResponsive();
   const { colors } = useTheme();
 
   const styles = useMemo(
@@ -57,7 +57,7 @@ export function BibleNumberModal({
           width: "100%",
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const scrollViewRef = React.useRef<any>(null);

@@ -8,10 +8,12 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { DeviceEventEmitter } from "react-native";
 import { STORAGE_KEYS } from "../constants/storage";
 import { getBibleData } from "../data/bible-version";
 import { BookDownloadSummary } from "../models";
 import { AudioService } from "../services/AudioService";
+import { BACKUP_RESTORED_EVENT } from "../utils/backup";
 import { useAudioSettings } from "./useAudioSettings";
 
 const DOWNLOAD_CONCURRENCY = 16;
@@ -88,7 +90,9 @@ export const DownloadsProvider = ({
   const processingRef = useRef(false);
   const cancelRef = useRef(false);
   const selectedVoiceRef = useRef(selectedVoice);
-  selectedVoiceRef.current = selectedVoice;
+  useEffect(() => {
+    selectedVoiceRef.current = selectedVoice;
+  }, [selectedVoice]);
 
   const persistQueue = useCallback(async (items: DownloadQueueItem[]) => {
     try {
@@ -257,6 +261,19 @@ export const DownloadsProvider = ({
     setQueueState([]);
     persistQueue([]);
   }, [persistQueue]);
+
+  useEffect(() => {
+    const sub = DeviceEventEmitter.addListener(
+      BACKUP_RESTORED_EVENT,
+      async () => {
+        const saved = await AsyncStorage.getItem(STORAGE_KEYS.DOWNLOAD_QUEUE);
+        if (saved) return;
+        cancelAll();
+        setFailures(() => []);
+      },
+    );
+    return () => sub.remove();
+  }, [cancelAll, setFailures]);
 
   const deleteBook = useCallback(
     async (version: string, abbrev: string) => {

@@ -47,7 +47,7 @@ export const getLastReadCard = async (): Promise<WidgetCard | null> => {
 export const getPlanCard = async (): Promise<WidgetCard | null> => {
   try {
     const [rawPlans, rawRead] = await Promise.all([
-      AsyncStorage.getItem(STORAGE_KEYS.READING_PLAN + "_bible_plans"),
+      AsyncStorage.getItem(STORAGE_KEYS.BIBLE_PLANS),
       AsyncStorage.getItem(STORAGE_KEYS.CURRENT_READ),
     ]);
     const plans: ActiveBiblePlan[] = rawPlans ? JSON.parse(rawPlans) : [];
@@ -81,9 +81,7 @@ export const getPlanCard = async (): Promise<WidgetCard | null> => {
 
 export const getStatsCard = async (): Promise<WidgetCard | null> => {
   try {
-    const raw = await AsyncStorage.getItem(
-      STORAGE_KEYS.READING_PLAN + "_bible_plans",
-    );
+    const raw = await AsyncStorage.getItem(STORAGE_KEYS.BIBLE_PLANS);
     const plans: ActiveBiblePlan[] = raw ? JSON.parse(raw) : [];
     const days = getReadingDays(plans);
     const chapters = getReadChapterKeys(plans, BIBLE_PLAN_TEMPLATES).size;

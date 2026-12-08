@@ -12,7 +12,7 @@ export function useVersions() {
     setCurrentVersionState(v);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.BIBLE_VERSION_GLOBAL, v);
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const versionOptions = useMemo(() => {

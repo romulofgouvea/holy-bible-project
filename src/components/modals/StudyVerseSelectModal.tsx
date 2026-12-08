@@ -39,7 +39,7 @@ export function StudyVerseSelectModal({
     impactLight();
     setSelectedNums((prev) => {
       const next = new Set(prev);
-      next.has(num) ? next.delete(num) : next.add(num);
+      if (!next.delete(num)) next.add(num);
       return next;
     });
   };

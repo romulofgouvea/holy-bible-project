@@ -14,7 +14,7 @@ import { availableVersions, getBibleData } from "../data/bible-version";
 import { getBibleTitles } from "../data/bible-titles";
 import { Book, HighlightItem } from "../models";
 import { BACKUP_RESTORED_EVENT } from "../utils/backup";
-import { useHistory } from "./useHistory";
+import { addHistoryEntry } from "./useHistory";
 
 type BibleContextType = {
   version: string;
@@ -74,7 +74,6 @@ type BibleContextType = {
 const BibleContext = createContext<BibleContextType | undefined>(undefined);
 
 export function BibleProvider({ children }: { children: React.ReactNode }) {
-  const { addHistoryEntry } = useHistory();
   const [version, setVersionState] = useState(availableVersions[0] || "NAA");
   const [book, setBookState] = useState("gn");
   const [chapter, setChapterState] = useState(1);
@@ -173,7 +172,7 @@ export function BibleProvider({ children }: { children: React.ReactNode }) {
             verse: ve,
           }),
         );
-      } catch (e) {}
+      } catch {}
     },
     [],
   );
@@ -272,6 +271,8 @@ export function BibleProvider({ children }: { children: React.ReactNode }) {
           });
         }
         setHighlights(normalized);
+      } else {
+        setHighlights({});
       }
 
       const savedCompare = await AsyncStorage.getItem(
@@ -295,8 +296,12 @@ export function BibleProvider({ children }: { children: React.ReactNode }) {
             setSplitOrientation(parsed.splitOrientation);
           }
         }
+      } else {
+        setIsSplitScreen(false);
+        setSecondVersion("ARA");
+        setSplitOrientation("vertical");
       }
-    } catch (e) {
+    } catch {
     } finally {
       setIsReady(true);
       isReadyRef.current = true;
@@ -332,7 +337,7 @@ export function BibleProvider({ children }: { children: React.ReactNode }) {
         } else {
           await AsyncStorage.removeItem(STORAGE_KEYS.BIBLE_COMPARE);
         }
-      } catch (e) {}
+      } catch {}
     };
     saveCompare();
   }, [isReady, isSplitScreen, version, secondVersion, splitOrientation]);
@@ -404,7 +409,7 @@ export function BibleProvider({ children }: { children: React.ReactNode }) {
         });
       }
     },
-    [version, book, chapter, verse, updateCurrentRead, addHistoryEntry],
+    [version, book, chapter, verse, updateCurrentRead],
   );
 
   const changeChapter = useCallback(
@@ -502,7 +507,6 @@ export function BibleProvider({ children }: { children: React.ReactNode }) {
       version,
       book,
       updateCurrentRead,
-      addHistoryEntry,
     ],
   );
 

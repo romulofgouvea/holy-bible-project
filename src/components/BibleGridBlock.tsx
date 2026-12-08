@@ -47,7 +47,7 @@ export function BibleGridBlock({
           fontWeight: "800",
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   return (

@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
-import { HistoryItem } from "./useHistory";
+import { useEffect, useState } from "react";
 
 export function useNavigationHistory() {
   const [canGoBack, setCanGoBack] = useState(false);

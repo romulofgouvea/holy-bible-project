@@ -55,14 +55,13 @@ export const AudioSettingsProvider = ({
           ? savedVoice!
           : DEFAULT_VOICE_ID,
       );
-      if (savedContinuous !== null)
-        setContinuousPlaybackState(savedContinuous === "true");
-      if (savedAutoScroll !== null)
-        setAutoScrollState(savedAutoScroll === "true");
+      setContinuousPlaybackState(savedContinuous === "true");
+      setAutoScrollState((savedAutoScroll ?? "true") === "true");
       const parsedSpeed = parseFloat(savedSpeed ?? "");
-      if (parsedSpeed >= 1 && parsedSpeed <= 2)
-        setPlaybackSpeedState(parsedSpeed);
-    } catch (e) {}
+      setPlaybackSpeedState(
+        parsedSpeed >= 1 && parsedSpeed <= 2 ? parsedSpeed : 1,
+      );
+    } catch {}
     setIsLoaded(true);
   }, []);
 
@@ -79,7 +78,7 @@ export const AudioSettingsProvider = ({
     setSelectedVoiceState(val);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.AUDIO_VOICE, val);
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const setContinuousPlayback = useCallback(async (val: boolean) => {
@@ -89,21 +88,21 @@ export const AudioSettingsProvider = ({
         STORAGE_KEYS.AUDIO_CONTINUOUS_PLAYBACK,
         String(val),
       );
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const setAutoScroll = useCallback(async (val: boolean) => {
     setAutoScrollState(val);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.AUDIO_AUTO_SCROLL, String(val));
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const setPlaybackSpeed = useCallback(async (val: number) => {
     setPlaybackSpeedState(val);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.AUDIO_SPEED, String(val));
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const value = useMemo(

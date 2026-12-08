@@ -92,7 +92,7 @@ export function BibleDrawerMenu(props: DrawerMenuProps) {
           gap: ms(DESIGN.spacing.xs),
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const [isModalVisible, setIsModalVisible] = useState(visible);
@@ -102,8 +102,8 @@ export function BibleDrawerMenu(props: DrawerMenuProps) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
-  const translateX = useRef(new Animated.Value(-1000)).current;
-  const backdropOpacity = useRef(new Animated.Value(0)).current;
+  const translateX = useState(() => new Animated.Value(-1000))[0];
+  const backdropOpacity = useState(() => new Animated.Value(0))[0];
 
   useEffect(() => {
     if (!visible) {

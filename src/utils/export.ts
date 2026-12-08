@@ -111,7 +111,7 @@ export async function exportToPDF(
       const newUri = `${(FileSystem as any).documentDirectory}${safeTitle}.pdf`;
       try {
         await FileSystem.deleteAsync(newUri, { idempotent: true });
-      } catch (e) {}
+      } catch {}
       await FileSystem.copyAsync({ from: uri, to: newUri });
       await Sharing.shareAsync(newUri, {
         mimeType: "application/pdf",

@@ -37,7 +37,7 @@ export function BibleVersionModal({
   onSelect,
   currentVersionSigla,
 }: BibleVersionModalProps) {
-  const { ms, height, width, DESIGN } = useResponsive();
+  const { ms, width, DESIGN } = useResponsive();
   const { colors } = useTheme();
 
   const styles = useMemo(
@@ -125,14 +125,15 @@ export function BibleVersionModal({
           height: 1,
         },
       }),
-    [ms, colors, DESIGN],
+    [ms, DESIGN],
   );
 
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchVisible, setIsSearchVisible] = useState(false);
   const [viewMode, setViewMode] = useState<"grid" | "list">("list");
 
-  const scrollViewRef = React.useRef<ScrollView>(null);
+  const scrollViewRef =
+    React.useRef<React.ComponentRef<typeof ScrollView>>(null);
   const hasScrolledRef = React.useRef(false);
 
   React.useEffect(() => {

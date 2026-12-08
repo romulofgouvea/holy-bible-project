@@ -202,7 +202,7 @@ export class AudioService {
       try {
         const resumable = FileSystem.createDownloadResumable(
           remoteUrl,
-          localUri,
+          `${localUri}.part`,
           {},
           onProgress
             ? (data) =>
@@ -233,9 +233,10 @@ export class AudioService {
           continue;
         }
 
-        return { status: "ok", uri: result.uri };
+        await FileSystem.moveAsync({ from: result.uri, to: localUri });
+        return { status: "ok", uri: localUri };
       } catch {
-        await FileSystem.deleteAsync(localUri, { idempotent: true });
+        await FileSystem.deleteAsync(`${localUri}.part`, { idempotent: true });
         sawServerError = true;
       }
     }

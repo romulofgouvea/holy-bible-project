@@ -74,7 +74,7 @@ export default function StudyEditorScreen() {
       StyleSheet.create({
         titleInput: { flex: 1, fontWeight: "700" },
       }),
-    [ms, colors, DESIGN],
+    [],
   );
 
   const { getStudy, updateStudy } = useStudies();
@@ -149,7 +149,7 @@ export default function StudyEditorScreen() {
         if (stored) {
           setStudyPosition(JSON.parse(stored));
         }
-      } catch (e) {}
+      } catch {}
     })();
   }, []);
 
@@ -170,7 +170,7 @@ export default function StudyEditorScreen() {
         currentPos = JSON.parse(stored);
         setStudyPosition(currentPos);
       }
-    } catch (e) {}
+    } catch {}
 
     const books = getBibleData(currentPos.version);
     const foundBook =
@@ -198,7 +198,7 @@ export default function StudyEditorScreen() {
             STORAGE_KEYS.CURRENT_STUDY,
             JSON.stringify(nextPos),
           );
-        } catch (e) {}
+        } catch {}
 
         onSelected(selection);
       },

@@ -39,6 +39,7 @@ export const STORAGE_KEYS = {
   BIBLE_HISTORY: "bible_history",
   BIBLE_COMPARE: "bible_compare",
   READING_PLAN: "bible_reading_plan",
+  BIBLE_PLANS: "bible_reading_plan_bible_plans",
   PLAN_READING_POSITIONS: "bible_plan_reading_positions",
   READING_PLAN_NOTIFICATIONS_ENABLED:
     "bible_reading_plan_notifications_enabled",

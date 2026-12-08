@@ -17,7 +17,7 @@ export default function BibleIndex() {
               `/bible/${parsed.version.toLowerCase()}/${parsed.book.toLowerCase()}/${parsed.chapter}`,
             );
           }
-        } catch (e) {}
+        } catch {}
       }
       setReady(true);
     });

@@ -109,28 +109,24 @@ export const ReaderSettingsProvider = ({
         AsyncStorage.getItem(STORAGE_KEYS.KEEP_SCREEN_AWAKE),
       ]);
 
-      if (savedFontSize !== null)
-        setFontSizeMultiplierState(Number(savedFontSize));
-      if (savedAlign !== null) setTextAlignState(savedAlign as TextAlign);
-      if (savedTheme !== null) setReaderThemeState(savedTheme as ReaderTheme);
-      if (savedFont !== null) setReaderFontState(savedFont as ReaderFont);
-      if (savedShowTitles !== null)
-        setShouldShowTitlesState(savedShowTitles === "true");
-      if (savedShowVerseNumbers !== null)
-        setShouldShowVerseNumbersState(savedShowVerseNumbers === "true");
-      if (savedSpellcheck !== null)
-        setIsSpellcheckEnabledState(savedSpellcheck === "true");
-      if (savedFocusMode !== null)
-        setIsFocusModeState(savedFocusMode === "true");
-      if (savedLineSpacing !== null)
-        setLineSpacingState(savedLineSpacing as LineSpacing);
+      setFontSizeMultiplierState(Number(savedFontSize ?? 1));
+      setTextAlignState((savedAlign ?? "left") as TextAlign);
+      setReaderThemeState((savedTheme ?? "light") as ReaderTheme);
+      setReaderFontState((savedFont ?? "poppins") as ReaderFont);
+      setShouldShowTitlesState((savedShowTitles ?? "true") === "true");
+      setShouldShowVerseNumbersState(
+        (savedShowVerseNumbers ?? "true") === "true",
+      );
+      setIsSpellcheckEnabledState((savedSpellcheck ?? "true") === "true");
+      setIsFocusModeState(savedFocusMode === "true");
+      setLineSpacingState((savedLineSpacing ?? "md") as LineSpacing);
       setReaderBrightnessState(
         savedBrightness !== null && savedBrightness !== ""
           ? Number(savedBrightness)
           : null,
       );
       setIsKeepAwakeState(savedKeepAwake === "true");
-    } catch (e) {}
+    } catch {}
     setIsLoaded(true);
   }, []);
 
@@ -147,56 +143,56 @@ export const ReaderSettingsProvider = ({
     setFontSizeMultiplierState(val);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.FONT_SIZE, String(val));
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const setTextAlign = useCallback(async (val: TextAlign) => {
     setTextAlignState(val);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.TEXT_ALIGN, val);
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const setReaderTheme = useCallback(async (val: ReaderTheme) => {
     setReaderThemeState(val);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.READER_THEME, val);
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const setReaderFont = useCallback(async (val: ReaderFont) => {
     setReaderFontState(val);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.READER_FONT, val);
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const setShouldShowTitles = useCallback(async (val: boolean) => {
     setShouldShowTitlesState(val);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.SHOW_TITLES, String(val));
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const setShouldShowVerseNumbers = useCallback(async (val: boolean) => {
     setShouldShowVerseNumbersState(val);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.SHOW_VERSE_NUMBERS, String(val));
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const setIsFocusMode = useCallback(async (val: boolean) => {
     setIsFocusModeState(val);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.FOCUS_MODE, String(val));
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const setLineSpacing = useCallback(async (val: LineSpacing) => {
     setLineSpacingState(val);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.LINE_SPACING, val);
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const setReaderBrightness = useCallback(async (val: number | null) => {
@@ -206,21 +202,21 @@ export const ReaderSettingsProvider = ({
         STORAGE_KEYS.READER_BRIGHTNESS,
         val === null ? "" : String(val),
       );
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const setIsKeepAwake = useCallback(async (val: boolean) => {
     setIsKeepAwakeState(val);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.KEEP_SCREEN_AWAKE, String(val));
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const setIsSpellcheckEnabled = useCallback(async (val: boolean) => {
     setIsSpellcheckEnabledState(val);
     try {
       await AsyncStorage.setItem(STORAGE_KEYS.SPELLCHECK_ENABLED, String(val));
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const value = useMemo(() => {

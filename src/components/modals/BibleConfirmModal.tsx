@@ -1,10 +1,9 @@
 import { Feather } from "@expo/vector-icons";
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import {
   Animated,
   KeyboardAvoidingView,
   Modal,
-  Platform,
   Pressable,
   StyleSheet,
   View,
@@ -46,7 +45,7 @@ export function BibleConfirmModal({
   const messageColor = isDarkMode
     ? "rgba(255, 255, 255, 0.82)"
     : "rgba(28, 30, 33, 0.78)";
-  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const fadeAnim = useState(() => new Animated.Value(0))[0];
 
   const accentColor = isDanger ? colors.error : colors.primary;
   const headerIcon = icon ?? (isDanger ? "alert-triangle" : "help-circle");

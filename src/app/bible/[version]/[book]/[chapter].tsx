@@ -2,7 +2,7 @@ import BibleScreen from "@/screens/BibleScreen";
 import { useBible } from "@/hooks/useBible";
 import { useLocalSearchParams, router } from "expo-router";
 import { useEffect, useRef } from "react";
-import { availableVersions, getBibleData } from "@/data/bible-version";
+import { getBibleData } from "@/data/bible-version";
 
 function stripAccents(s: string) {
   return s

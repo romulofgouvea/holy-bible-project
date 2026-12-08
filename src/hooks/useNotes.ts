@@ -14,7 +14,7 @@ export function useNotes() {
   const [isLoaded, setIsLoaded] = useState(false);
 
   // Unique ID for this instance to prevent redundant reloads
-  const hookInstanceId = useMemo(() => Math.random().toString(36).slice(2), []);
+  const [hookInstanceId] = useState(() => Math.random().toString(36).slice(2));
 
   const reloadFromStorage = useCallback(async () => {
     try {

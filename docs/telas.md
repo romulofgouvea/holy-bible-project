@@ -27,7 +27,7 @@ Tela principal de leitura.
 - Barra fina de progresso do capítulo no topo, cabeçalho fixo ao rolar e botão para voltar ao topo.
 - Botões anterior e próximo capítulo.
 - Toque em um versículo para selecioná-lo; a seleção abre a folha de ações (copiar, compartilhar, marcar com cor, nota, adicionar a estudo ou coleção, desenhar).
-- Menu ⋮ com histórico, áudio, comparação de versões e aparência.
+- Menu ⋮ com pesquisa, histórico e comparação de versões; o ícone **T** abre a aparência e o fone (somente ARA) abre o áudio.
 - Comparação em duas versões, na vertical ou horizontal, com rolagem sincronizada e opção de trocar as posições.
 - Ao fim do capítulo aparece o card do plano de leitura, quando o capítulo faz parte do plano ativo.
 - Ao rolar até o fim de um capítulo de plano ainda não lido, ele é marcado como lido, com a opção **Desfazer**.
@@ -88,7 +88,7 @@ Números de leitura: dias de leitura, sequência atual, melhor sequência, plano
 - **Áudio:** Downloads de Áudio.
 - **Estudos:** Gerenciar estudos excluídos.
 - **Dados:** Exportar Backup, Backup Automático, Restaurar do Backup, Limpar Histórico, Limpar Plano de Leitura, Limpar Tudo.
-- Versão do app abre as novidades (changelog).
+- Tocar 5 vezes na versão do app abre as novidades (changelog).
 - Apoie este projeto (doação).
 
 ## Lixeira de estudos
